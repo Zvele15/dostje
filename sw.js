@@ -1,5 +1,5 @@
 // The page itself: newest from the network, the saved copy when offline or slow. Everything else: saved copy first (names change with the content).
-const C = 'dostje-e6266219b0', FILES = ["./","app.e1ba959f59.js","manifest.sl.webmanifest","icon-192.png","fonts/Figtree_400Regular.ttf","fonts/Figtree_500Medium.ttf","fonts/Figtree_600SemiBold.ttf"];
+const C = 'dostje-dac3ef696d', FILES = ["./","app.04361d7c76.js","manifest.sl.webmanifest","icon-192.png","fonts/Figtree_400Regular.ttf","fonts/Figtree_500Medium.ttf","fonts/Figtree_600SemiBold.ttf"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('dostje-') && x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
